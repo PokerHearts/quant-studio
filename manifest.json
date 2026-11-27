@@ -1,0 +1,19 @@
+{
+  "name": "Quant & Reasoning Studio",
+  "short_name": "Quant Studio",
+  "description": "59-chapter Govt Exam Quant & Reasoning practice app",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Govt Exam Quant & Reasoning Studio (59 Chapters)</title>
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --primary: #2563eb; --primary-light: #eff6ff;
+    --quant: #0284c7; --quant-bg: #e0f2fe; --reas: #7c3aed; --reas-bg: #ede9fe;
+    --ok: #16a34a; --ok-bg: #dcfce7; --err: #dc2626; --err-bg: #fee2e2;
+    --warn: #d97706; --warn-bg: #fef3c7;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+  header { background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 16px; position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .brand { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+  .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 8px 13px; border-radius: 10px; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  main { max-width: 920px; margin: 0 auto; padding: 16px; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .badge { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; display: inline-block; }
+  .b-quant { background: var(--quant-bg); color: var(--quant); }
+  .b-reas { background: var(--reas-bg); color: var(--reas); }
+  .b-timer { background: #f1f5f9; color: #334155; font-variant-numeric: tabular-nums; }
+  .b-weak { background: var(--err-bg); color: var(--err); }
+  .btn { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 9px 14px; border-radius: 10px; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+  .q-text { font-size: 1.25rem; font-weight: 700; margin: 16px 0; white-space: pre-line; }
+  .q-visual { margin: 12px 0; overflow-x: auto; }
+  table.di-tbl { border-collapse: collapse; width: 100%; max-width: 480px; font-size: 0.9rem; margin: 8px 0; }
+  table.di-tbl th, table.di-tbl td { border: 1px solid var(--border); padding: 7px 10px; text-align: center; }
+  table.di-tbl th { background: #f1f5f9; }
+  .ans-box { font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; padding: 12px 16px; border: 2px solid var(--border); border-radius: 12px; background: #f8fafc; min-height: 54px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .ans-box.ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+  .ans-box.err { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+  .mcq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 12px 0; }
+  .mcq-btn { text-align: left; padding: 13px 15px; border: 2px solid var(--border); border-radius: 12px; background: var(--card); font-size: 0.98rem; font-weight: 600; cursor: pointer; }
+  .mcq-btn.selected { border-color: var(--primary); background: var(--primary-light); }
+  .mcq-btn.ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+  .mcq-btn.err { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+  .order-pool, .order-slots { display: flex; flex-wrap: wrap; gap: 8px; min-height: 46px; padding: 10px; border: 1px dashed var(--border); border-radius: 12px; margin-bottom: 10px; background: #f8fafc; }
+  .chip { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--primary); background: var(--primary-light); color: var(--primary); font-weight: 700; cursor: pointer; }
+  .keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 440px; }
+  .key { padding: 14px 8px; font-size: 1.15rem; font-weight: 700; border: 1px solid var(--border); border-radius: 12px; background: var(--card); cursor: pointer; text-align: center; }
+  .key:active { background: #e2e8f0; }
+  .key.disabled { opacity: 0.28; pointer-events: none; }
+  .key.action { background: #f1f5f9; font-size: 0.95rem; }
+  .key.submit { background: var(--primary); color: #fff; border-color: var(--primary); grid-column: span 2; }
+  .guide-drawer { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px 14px; border-radius: 8px; margin-top: 12px; display: none; font-size: 0.92rem; }
+  .guide-drawer.open { display: block; }
+  .feedback { font-weight: 700; min-height: 24px; margin: 8px 0; font-size: 0.98rem; }
+  .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat-pill { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+  .stat-val { font-size: 1.2rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.75rem; color: var(--muted); }
+  .search-input { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.95rem; margin-bottom: 12px; }
+  .chap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .chap-item { border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; background: var(--card); display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+  .chap-item.checked { border-color: var(--primary); background: var(--primary-light); }
+  .chap-item input { margin-top: 4px; transform: scale(1.2); }
+  .guide-card { border: 1px solid var(--border); border-radius: 14px; padding: 15px; background: var(--card); margin-bottom: 12px; }
+  .guide-card h3 { margin: 6px 0 8px; font-size: 1.05rem; }
+  .guide-card ul { margin: 6px 0 10px 18px; padding: 0; font-size: 0.92rem; }
+  .guide-card li { margin-bottom: 4px; }
+  table.hist-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.hist-tbl th, table.hist-tbl td { border-bottom: 1px solid var(--border); padding: 9px 8px; text-align: left; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: var(--card); border-radius: 16px; max-width: 560px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">🎯 Quant & Reasoning Studio <span class="badge b-timer" id="hdrTimer">Session: 0s</span></div>
+  <div class="nav-tabs" id="navTabs">
+    <button class="tab-btn active" data-view="practice">Practice</button>
+    <button class="tab-btn" data-view="chapters">Chapters (<span id="selCount">59</span>/59)</button>
+    <button class="tab-btn" data-view="guides">Guides (59)</button>
+    <button class="tab-btn" data-view="history">History & Stats</button>
+  </div>
+</header>
+
+<main>
+  <!-- PRACTICE VIEW -->
+  <section id="view-practice" class="view active">
+    <div class="stats-bar">
+      <div class="stat-pill"><div class="stat-val" id="stSolved">0</div><div class="stat-lbl">Solved</div></div>
+      <div class="stat-pill"><div class="stat-val" id="stAcc">0%</div><div class="stat-lbl">Accuracy</div></div>
+      <div class="stat-pill"><div class="stat-val" id="stAvg">0s</div><div class="stat-lbl">Avg Speed</div></div>
+      <div class="stat-pill"><div class="stat-val" id="stStreak">0</div><div class="stat-lbl">Streak</div></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <span class="badge b-quant" id="qCatBadge">Quant</span>
+          <strong id="qChapTitle" style="margin-left:6px;">Chapter</strong>
+        </div>
+        <div class="row" style="gap:6px;">
+          <span class="badge b-timer" id="qTimerBadge">0s</span>
+          <button class="btn btn-sm" id="btnToggleGuide">📖 Guide</button>
+          <button class="btn btn-sm" id="btnSkip">Skip ➔</button>
+          <button class="btn btn-sm btn-primary" id="btnFinish">Finish & Summary</button>
+        </div>
+      </div>
+
+      <div class="guide-drawer" id="inAppGuide"></div>
+      <div class="q-text" id="qPrompt">Loading question...</div>
+      <div class="q-visual" id="qVisual"></div>
+
+      <!-- Keypad Input Area -->
+      <div id="inputAreaKeypad">
+        <div class="ans-box" id="ansDisplay"><span id="ansText"></span><span style="font-size:0.8rem;color:var(--muted);" id="ansHint"></span></div>
+        <div class="keypad" id="keypadGrid"></div>
+      </div>
+
+      <!-- MCQ Input Area -->
+      <div id="inputAreaMcq" style="display:none;">
+        <div class="mcq-grid" id="mcqGrid"></div>
+      </div>
+
+      <!-- Ratio Ordering Area -->
+      <div id="inputAreaOrder" style="display:none;">
+        <div style="font-size:0.85rem;color:var(--muted);margin-bottom:4px;">Your Arranged Order (tap to remove):</div>
+        <div class="order-slots" id="orderSlots"></div>
+        <div style="font-size:0.85rem;color:var(--muted);margin-bottom:4px;">Available Ratios (tap in order):</div>
+        <div class="order-pool" id="orderPool"></div>
+        <button class="btn btn-primary" id="btnCheckOrder">Check Order</button>
+      </div>
+
+      <div class="feedback" id="qFeedback"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER SELECTION VIEW -->
+  <section id="view-chapters" class="view">
+    <div class="card">
+      <div class="row" style="margin-bottom:10px;">
+        <strong>Target Chapters (Select 1 or Multiple)</strong>
+        <div class="row" style="gap:6px;">
+          <button class="btn btn-sm" data-filter="all">Select All (59)</button>
+          <button class="btn btn-sm" data-filter="quant">Quant (30)</button>
+          <button class="btn btn-sm" data-filter="reas">Reasoning (29)</button>
+          <button class="btn btn-sm" data-filter="weak">Weakest Areas</button>
+          <button class="btn btn-sm" data-filter="none">Clear</button>
+          <button class="btn btn-sm btn-ok" id="btnStartSelected">Start Practice ➔</button>
+        </div>
+      </div>
+      <input type="text" class="search-input" id="chapSearch" placeholder="Search chapters (e.g., Ratio, Clocks, Syllogism, Base)...">
+      <div class="chap-grid" id="chapGrid"></div>
+    </div>
+  </section>
+
+  <!-- GUIDES VIEW -->
+  <section id="view-guides" class="view">
+    <div class="card">
+      <div class="row" style="margin-bottom:10px;">
+        <strong>Important Exam Guides (All 59 Chapters)</strong>
+        <div class="row" style="gap:6px;">
+          <button class="btn btn-sm active" data-gcat="ALL">All (59)</button>
+          <button class="btn btn-sm" data-gcat="Quant">Quant (30)</button>
+          <button class="btn btn-sm" data-gcat="Reasoning">Reasoning (29)</button>
+        </div>
+      </div>
+      <input type="text" class="search-input" id="guideSearch" placeholder="Search formulas, tricks, or chapter names...">
+      <div id="guidesList"></div>
+    </div>
+  </section>
+
+  <!-- HISTORY VIEW -->
+  <section id="view-history" class="view">
+    <div class="card">
+      <div class="row" style="margin-bottom:12px;">
+        <strong>Lifetime Performance & Weak Area Tracker</strong>
+        <button class="btn btn-sm" id="btnResetHist" style="color:var(--err);">Reset History</button>
+      </div>
+      <div class="stats-bar" id="lifeStatsBar"></div>
+      <div style="overflow-x:auto;">
+        <table class="hist-tbl" id="histChapTable">
+          <thead><tr><th>Chapter</th><th>Cat</th><th>Solved</th><th>Accuracy</th><th>Avg Time</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <strong>Recent Practice Sessions</strong>
+      <div style="overflow-x:auto;margin-top:8px;">
+        <table class="hist-tbl" id="histSessTable">
+          <thead><tr><th>Date</th><th>Solved</th><th>Accuracy</th><th>Avg Speed</th><th>Total Time</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SESSION SUMMARY MODAL -->
+<div class="modal-bg" id="summaryModal">
+  <div class="modal-box">
+    <div class="row"><h2 style="margin:0;">Session Summary</h2><button class="btn btn-sm" id="btnCloseSummary">Close</button></div>
+    <div id="summaryBody" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+  const pick = arr => arr[rand(0, arr.length - 1)];
+  const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+  const gcd = (a, b) => b === 0 ? Math.abs(a) : gcd(b, a % b);
+  const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+  const fmtSec = s => {
+    s = Math.round(s);
+    if (s < 60) return s + 's';
+    return Math.floor(s / 60) + 'm ' + String(s % 60).padStart(2, '0') + 's';
+  };
+
+  // ALL 59 CHAPTERS (30 QUANT + 29 REASONING)
+  const CHAPTERS = [
+    { id: 'q_numsys', cat: 'Quant', name: 'Number System (Divisibility, Unit Digit, Remainders, Factors)',
+      guide: ['Unit Digit Cyclicity: 0,1,5,6 repeat every power; 4,9 repeat every 2 powers; 2,3,7,8 repeat every 4 powers (divide power by 4, remainder 0 → power 4).', 'Factors of N = a^p × b^q: Total factors = (p+1)(q+1). Trailing zeros in n! = ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋.', 'Divisibility: 3 & 9 (sum of digits), 4 (last 2 digits), 8 (last 3 digits), 11 (diff of alt digit sums = 0 or 11k).'] },
+    { id: 'q_bases', cat: 'Quant', name: 'Number Base Systems (Binary, Octal, Decimal, Hex)',
+      guide: ['Decimal to Base B: Divide repeatedly by B and read remainders from bottom to top.', 'Binary Grouping Shortcut: Group 3 binary bits from right for Octal (4-2-1 rule); group 4 binary bits from right for Hexadecimal (8-4-2-1 rule).', 'Hex Digits: A=10, B=11, C=12, D=13, E=14, F=15.'] },
+    { id: 'q_hcflcm', cat: 'Quant', name: 'HCF and LCM',
+      guide: ['Product of two numbers = HCF × LCM.', 'HCF of fractions = HCF(Numerators) / LCM(Denominators); LCM of fractions = LCM(Numerators) / HCF(Denominators).', 'Largest number dividing a,b,c leaving remainders r1,r2,r3 = HCF(a-r1, b-r2, c-r3).'] },
+    { id: 'q_simp', cat: 'Quant', name: 'Simplification & Approximation (BODMAS & 2-Digit Drill)',
+      guide: ['Follow VBODMAS strictly: Vinculum (Bar) → Brackets → Of → Division → Multiplication → Addition → Subtraction.', 'Speed Drill: Break 2-digit × 1-digit mentally as (Tens × d) + (Units × d), e.g., 47 × 6 = 240 + 42 = 282.'] },
+    { id: 'q_surds', cat: 'Quant', name: 'Surds and Indices',
+      guide: ['a^m × a^n = a^(m+n); a^m ÷ a^n = a^(m-n); (a^m)^n = a^(mn); a^0 = 1; a^(-n) = 1/a^n.', 'If a^x = a^y (a ≠ 0,1,-1), then x = y.', 'Rationalizing 1/(√a + √b) = (√a - √b)/(a - b).'] },
+    { id: 'q_perc', cat: 'Quant', name: 'Percentages',
+      guide: ['Key Fractions: 1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11%, 1/11 = 9.09%, 1/12 = 8.33%.', 'Successive % change of x% and y% = x + y + (xy/100)%.', 'If A is R% more than B, B is [R/(100+R)]×100% less than A.'] },
+    { id: 'q_ratio', cat: 'Quant', name: 'Ratio and Proportion',
+      guide: ['Combining A:B and B:C: Multiply to make B equal, or use N-method (A×B1 : B1×B2 : B2×C).', 'Mean Proportion of a,b = √(ab); Third Proportion = b²/a; Fourth Proportion of a,b,c = (b×c)/a.', 'Always reduce ratios by dividing by their HCF.'] },
+    { id: 'q_avg', cat: 'Quant', name: 'Averages',
+      guide: ['Average = Sum of observations / Number of observations.', 'Average of first n consecutive natural numbers = (n+1)/2; consecutive even = n+1; consecutive odd = n.', 'When a new member joins: New Avg = Old Avg ± (Change in sum / New count).'] },
+    { id: 'q_ages', cat: 'Quant', name: 'Problems on Ages',
+      guide: ['The age difference between any two people ALWAYS stays constant across past, present, and future.', 'Use ratio units: If ratio changes from a:b to c:d over t years, equate the cross-product difference to t.'] },
+    { id: 'q_part', cat: 'Quant', name: 'Partnership',
+      guide: ['Profit Ratio = (Capital_1 × Time_1) : (Capital_2 × Time_2).', 'Working partner gets fixed salary/commission first; remaining profit is shared in capital×time ratio.'] },
+    { id: 'q_pld', cat: 'Quant', name: 'Profit, Loss, and Discount',
+      guide: ['Profit% = (Profit/CP)×100; Loss% = (Loss/CP)×100 (always calculated on Cost Price).', 'Discount% = (Discount/MP)×100 (always on Marked Price).', 'CP : MP = (100 - Discount%) : (100 + Profit%).'] },
+    { id: 'q_si', cat: 'Quant', name: 'Simple Interest',
+      guide: ['SI = (P × R × T) / 100; Amount = P + SI.', 'If a sum becomes n times in T years at SI, R = 100(n - 1) / T %.'] },
+    { id: 'q_ci', cat: 'Quant', name: 'Compound Interest',
+      guide: ['Amount = P(1 + R/100)^T; CI = Amount - P.', '2-Year Difference between CI and SI = P(R/100)².', 'Half-yearly compounding: Rate becomes R/2 and Time becomes 2T.'] },
+    { id: 'q_mix', cat: 'Quant', name: 'Mixtures and Alligations',
+      guide: ['Alligation Rule: (Cheaper Qty) / (Dearer Qty) = (Dearer Price - Mean Price) / (Mean Price - Cheaper Price).', 'Repeated Replacement: Final Pure Qty = Initial × (1 - Removed/Total)^n.'] },
+    { id: 'q_tw', cat: 'Quant', name: 'Time and Work',
+      guide: ['Assume Total Work = LCM of individual days.', 'Efficiency = Total Work / Days. M1 × D1 × H1 / W1 = M2 × D2 × H2 / W2.'] },
+    { id: 'q_pipes', cat: 'Quant', name: 'Pipes and Cisterns',
+      guide: ['Inlet pipe efficiency is positive (+); outlet/leak pipe efficiency is negative (-).', 'Total Capacity = LCM of fill/empty hours.'] },
+    { id: 'q_tsd', cat: 'Quant', name: 'Time, Speed, and Distance',
+      guide: ['km/h to m/s: multiply by 5/18. m/s to km/h: multiply by 18/5.', 'Average Speed for equal distances at speeds x and y = 2xy / (x + y).'] },
+    { id: 'q_trains', cat: 'Quant', name: 'Problems on Trains',
+      guide: ['Train crossing pole/man: Distance = Length of train.', 'Train crossing bridge/platform: Distance = Train Length + Platform Length.', 'Relative Speed: Same direction = |S1 - S2|; Opposite direction = S1 + S2.'] },
+    { id: 'q_boats', cat: 'Quant', name: 'Boats and Streams',
+      guide: ['Downstream Speed (D) = Boat Speed (B) + Stream Speed (S).', 'Upstream Speed (U) = B - S. Thus B = (D + U)/2 and S = (D - U)/2.'] },
+    { id: 'q_linear', cat: 'Quant', name: 'Linear Equations',
+      guide: ['a1x + b1y = c1 and a2x + b2y = c2: Unique solution if a1/a2 ≠ b1/b2; No solution if a1/a2 = b1/b2 ≠ c1/c2.'] },
+    { id: 'q_quad', cat: 'Quant', name: 'Quadratic Equations',
+      guide: ['For ax² + bx + c = 0: Sum of roots = -b/a, Product of roots = c/a.', 'Sign trick: If equation is x² - bx + c = 0, both roots are positive; if x² + bx + c = 0, both roots are negative.'] },
+    { id: 'q_ineq', cat: 'Quant', name: 'Inequalities',
+      guide: ['Multiplying or dividing an inequality by a negative number REVERSES the inequality sign.', 'For |x - a| < b, -b < x - a < b.'] },
+    { id: 'q_mens2d', cat: 'Quant', name: 'Mensuration 2D (Area and Perimeter)',
+      guide: ['Circle: Area = πr², Circumference = 2πr. Equilateral Triangle: Area = (√3/4)a².', 'Rhombus: Area = ½ × d1 × d2. Trapezium: Area = ½ × (sum of parallel sides) × h.'] },
+    { id: 'q_mens3d', cat: 'Quant', name: 'Mensuration 3D (Surface Area and Volume)',
+      guide: ['Cylinder: Vol = πr²h, CSA = 2πrh. Cone: Vol = ⅓πr²h, CSA = πrl (l² = r² + h²).', 'Sphere: Vol = (4/3)πr³, TSA = 4πr². Cube: Vol = a³, Diagonal = a√3.'] },
+    { id: 'q_geom', cat: 'Quant', name: 'Geometry (Lines, Angles, Triangles, Circles)',
+      guide: ['Sum of interior angles of n-sided polygon = (n - 2) × 180°.', 'Angle subtended by an arc at center = 2 × angle at circumference. Angle in a semicircle = 90°.'] },
+    { id: 'q_trig', cat: 'Quant', name: 'Trigonometry and Heights & Distances',
+      guide: ['sin²θ + cos²θ = 1; 1 + tan²θ = sec²θ; 1 + cot²θ = csc²θ.', 'Standard values: sin 30° = ½, cos 30° = √3/2, tan 30° = 1/√3, tan 45° = 1, tan 60° = √3.'] },
+    { id: 'q_pnc', cat: 'Quant', name: 'Permutation and Combination',
+      guide: ['Permutation (Arrangement, order matters): nPr = n! / (n - r)!', 'Combination (Selection, order does not matter): nCr = n! / [r!(n - r)!]. Circular arrangement of n items = (n - 1)!'] },
+    { id: 'q_prob', cat: 'Quant', name: 'Probability',
+      guide: ['P(E) = Favorable Outcomes / Total Outcomes (0 ≤ P(E) ≤ 1).', '2 Dice = 36 outcomes; 3 Coins = 8 outcomes; Standard Deck = 52 cards (4 suits × 13 cards).'] },
+    { id: 'q_log', cat: 'Quant', name: 'Logarithms',
+      guide: ['log_b(xy) = log_b(x) + log_b(y); log_b(x/y) = log_b(x) - log_b(y); log_b(x^k) = k·log_b(x).', 'log_b(b) = 1; log_b(1) = 0; Change of base: log_b(a) = log(a) / log(b).'] },
+    { id: 'q_di', cat: 'Quant', name: 'Data Interpretation (Tables, Bar, Line, Pie Charts)',
+      guide: ['Read row/column units carefully before computing.', 'In Pie Charts: 100% = 360°, so 1% = 3.6° and 10% = 36°.'] },
+
+    { id: 'r_numser', cat: 'Reasoning', name: 'Number Series',
+      guide: ['Check difference of differences first; if numbers jump steeply, check ×n ± k, squares (n² ± 1), or cubes (n³ ± 1).'] },
+    { id: 'r_alpha', cat: 'Reasoning', name: 'Alphabet and Alphanumeric Series',
+      guide: ['Memorize EJOTY (5, 10, 15, 20, 25) and Opposite Pairs: A-Z, B-Y, C-X, D-W, E-V, F-U, G-T, H-S, I-R, J-Q, K-P, L-O, M-N (sum = 27).'] },
+    { id: 'r_coding', cat: 'Reasoning', name: 'Coding-Decoding',
+      guide: ['Check forward shift (+k), backward shift (-k), reverse order of word, or opposite letter pairs (sum of positions = 27).'] },
+    { id: 'r_analogy', cat: 'Reasoning', name: 'Analogy (Word, Number, Letter)',
+      guide: ['Identify the exact relationship in Pair 1 (e.g., n : n²+n, Country : Currency, Tool : Worker) before checking options.'] },
+    { id: 'r_class', cat: 'Reasoning', name: 'Classification (Odd One Out)',
+      guide: ['Group 3 options by a common property (prime numbers, cube roots, vowels, or uniform letter gaps) to isolate the 4th.'] },
+    { id: 'r_blood', cat: 'Reasoning', name: 'Blood Relations',
+      guide: ['Draw a generation tree: Use + for male, - for female, = for married couple, and vertical lines for parent-child.'] },
+    { id: 'r_dir', cat: 'Reasoning', name: 'Direction Sense Test',
+      guide: ['NESW clockwise order. Right turn = 90° clockwise; Left turn = 90° anti-clockwise. Use Pythagoras √(x² + y²) for shortest distance.'] },
+    { id: 'r_rank', cat: 'Reasoning', name: 'Order and Ranking',
+      guide: ['Total Persons = (Rank from Left + Rank from Right) - 1.', 'Minimum persons in overlap = (Left + Right) - Between - 2.'] },
+    { id: 'r_seat', cat: 'Reasoning', name: 'Seating Arrangement (Linear, Circular, Square)',
+      guide: ['Facing Center: Left = Clockwise, Right = Anti-clockwise. Facing North: Left = West, Right = East. Start with definite clues.'] },
+    { id: 'r_puzzle', cat: 'Reasoning', name: 'Puzzles (Floor, Box, Day/Month-based)',
+      guide: ['Fix the static column first (Floors 1 to N from bottom to top, or Mon–Sun) and map variables alongside.'] },
+    { id: 'r_syll', cat: 'Reasoning', name: 'Syllogism',
+      guide: ['Draw minimum-overlapping Venn diagrams. A definite conclusion holds ONLY if true in ALL possible diagrams. Either-Or needs: Same subject/predicate + Both individually false + One positive & one negative (Some + No).'] },
+    { id: 'r_cineq', cat: 'Reasoning', name: 'Coded Inequalities',
+      guide: ['Priority order: > over ≥ over = (and < over ≤ over =). Opposite signs (> and <) between two elements give NO definite relation.'] },
+    { id: 'r_inout', cat: 'Reasoning', name: 'Input-Output',
+      guide: ['Compare Input directly with the Last Step first to spot the final arrangement rule (alphabetical, ascending, alternating), then trace Step 1.'] },
+    { id: 'r_ds', cat: 'Reasoning', name: 'Data Sufficiency',
+      guide: ['Never solve for the final numerical value if you can already confirm uniqueness. Check Statement I alone, then II alone, before combining.'] },
+    { id: 'r_venn', cat: 'Reasoning', name: 'Venn Diagrams',
+      guide: ['Check subset ("All"), partial overlap ("Some"), and disjoint ("No") relationships among the three given classes.'] },
+    { id: 'r_clock', cat: 'Reasoning', name: 'Clocks',
+      guide: ['Angle between hands at H:M = |30H - 5.5M| (take 360° - θ if reflex angle is not asked).', 'Hands coincide 11 times in 12 hours (22 times in 24 hours).'] },
+    { id: 'r_cal', cat: 'Reasoning', name: 'Calendars',
+      guide: ['Odd days: Ordinary year (365 days) = 1 odd day; Leap year (366 days) = 2 odd days. 100 yrs = 5, 200 yrs = 3, 300 yrs = 1, 400 yrs = 0 odd days.'] },
+    { id: 'r_mathop', cat: 'Reasoning', name: 'Mathematical Operations',
+      guide: ['Replace symbols first, then apply BODMAS strictly. Check division signs first to eliminate non-integer options quickly.'] },
+    { id: 'r_conc', cat: 'Reasoning', name: 'Statement and Conclusions',
+      guide: ['A valid conclusion must follow 100% logically from the given statement without bringing in outside assumptions.'] },
+    { id: 'r_assump', cat: 'Reasoning', name: 'Statement and Assumptions',
+      guide: ['An assumption is the unstated premise the author took for granted before making the statement. Avoid extreme words like "only" or "all".'] },
+    { id: 'r_arg', cat: 'Reasoning', name: 'Statement and Arguments',
+      guide: ['Strong arguments are practical, directly linked to the core issue, and backed by logic—not mere emotion or hearsay.'] },
+    { id: 'r_coa', cat: 'Reasoning', name: 'Course of Action',
+      guide: ['A valid course of action solves or reduces the stated problem practically without creating a bigger new problem.'] },
+    { id: 'r_cause', cat: 'Reasoning', name: 'Cause and Effect',
+      guide: ['Check chronological order (Cause always happens BEFORE Effect) and whether both events share a common third cause.'] },
+    { id: 'r_mirror', cat: 'Reasoning', name: 'Mirror and Water Images',
+      guide: ['Mirror Image: Left ↔ Right flips; Top & Bottom stay unchanged. Water Image: Top ↔ Bottom flips; Left & Right stay unchanged.'] },
+    { id: 'r_paper', cat: 'Reasoning', name: 'Paper Folding and Cutting',
+      guide: ['Unfold step-by-step in reverse order of folding; each fold acts as a mirror line doubling the punched holes symmetrically.'] },
+    { id: 'r_embed', cat: 'Reasoning', name: 'Embedded Figures',
+      guide: ['Trace the exact corner angles and line proportions of the target shape inside the complex grid (rotation usually not allowed unless stated).'] },
+    { id: 'r_figser', cat: 'Reasoning', name: 'Figure Completion and Figure Series',
+      guide: ['Track element rotation (45°/90° CW or ACW), step movement along corners/sides, and shading alternation across frames.'] },
+    { id: 'r_dice', cat: 'Reasoning', name: 'Cubes and Dice',
+      guide: ['Standard Dice: Opposite faces sum to 7. When two dice share 1 common face, rotate clockwise from that face to match opposite pairs.'] },
+    { id: 'r_count', cat: 'Reasoning', name: 'Counting of Figures',
+      guide: ['Triangles divided from apex into n parts = n(n+1)/2. Squares in an n×n grid = 1² + 2² + ... + n².'] }
+  ];
+
+  // QUESTION GENERATORS FOR ALL 59 CHAPTERS
+  function makeQuestion(chapId) {
+    switch (chapId) {
+      case 'q_numsys': {
+        const t = rand(1, 4);
+        if (t === 1) {
+          const base = pick([2, 3, 7, 8]);
+          const exp = rand(21, 99);
+          const ans = Math.pow(base, (exp % 4 === 0 ? 4 : exp % 4)) % 10;
+          return { type: 'num', prompt: `Find the unit digit of ${base}^${exp}.`, answer: String(ans) };
+        }
+        if (t === 2) {
+          const n = pick([24, 36, 48, 60, 72]);
+          const cnt = { 24: 8, 36: 9, 48: 10, 60: 12, 72: 12 }[n];
+          return { type: 'num', prompt: `How many total positive factors does ${n} have?`, answer: String(cnt) };
+        }
+        if (t === 3) {
+          const n = pick([50, 75, 100, 125]);
+          const z = Math.floor(n / 5) + Math.floor(n / 25) + Math.floor(n / 125);
+          return { type: 'num', prompt: `Find the number of trailing zeros in ${n}!`, answer: String(z) };
+        }
+        const d = rand(12, 19), q = rand(5, 12), r = rand(2, d - 1);
+        const num = d * q + r;
+        return { type: 'num', prompt: `What is the remainder when ${num} is divided by ${d}?`, answer: String(r) };
+      }
+      case 'q_bases': {
+        const val = rand(12, 127);
+        const mode = rand(1, 4);
+        if (mode === 1) return { type: 'base', base: 2, prompt: `Convert Decimal (${val})₁₀ to Binary (Base 2):`, answer: val.toString(2) };
+        if (mode === 2) return { type: 'num', prompt: `Convert Binary (${val.toString(2)})₂ to Decimal (Base 10):`, answer: String(val) };
+        if (mode === 3) return { type: 'base', base: 8, prompt: `Convert Decimal (${val})₁₀ to Octal (Base 8):`, answer: val.toString(8) };
+        return { type: 'base', base: 16, prompt: `Convert Decimal (${val})₁₀ to Hexadecimal (Base 16):`, answer: val.toString(16).toUpperCase() };
+      }
+      case 'q_hcflcm': {
+        const h = rand(4, 15), x = pick([2, 3, 5, 7]), y = pick([4, 9, 11]);
+        const a = h * x, b = h * y;
+        if (rand(0, 1)) return { type: 'num', prompt: `Find the HCF of ${a} and ${b}.`, answer: String(h) };
+        return { type: 'num', prompt: `Find the LCM of ${a} and ${b}.`, answer: String(lcm(a, b)) };
+      }
+      case 'q_simp': {
+        const op = rand(1, 4);
+        if (op === 1) { const a = rand(14, 89), b = rand(12, 88); return { type: 'num', prompt: `2-Digit Drill: ${a} + ${b} = ?`, answer: String(a + b) }; }
+        if (op === 2) { const b = rand(12, 65), a = b + rand(11, 45); return { type: 'num', prompt: `2-Digit Drill: ${a} − ${b} = ?`, answer: String(a - b) }; }
+        if (op === 3) { const a = rand(13, 94), b = rand(3, 9); return { type: 'num', prompt: `2-Digit Drill: ${a} × ${b} = ?`, answer: String(a * b) }; }
+        const b = rand(3, 9), ans = rand(11, 19), a = b * ans;
+        return { type: 'num', prompt: `BODMAS Drill: (${a} ÷ ${b}) + 15 × 2 = ?`, answer: String(ans + 30) };
+      }
+      case 'q_surds': {
+        const base = pick([2, 3, 5]);
+        const x = rand(2, 6);
+        const exp = 2 * x - 1;
+        return { type: 'num', prompt: `If ${base}^(2x − 1) = ${Math.pow(base, exp)}, find the value of x.`, answer: String(x) };
+      }
+      case 'q_perc': {
+        const p = pick([10, 12.5, 15, 20, 25, 30, 40]);
+        const base = pick([160, 240, 320, 400, 480, 600]);
+        return { type: 'num', prompt: `Calculate ${p}% of ${base}.`, answer: String((p * base) / 100) };
+      }
+      case 'q_ratio': {
+        const mode = rand(1, 3);
+        if (mode === 1) {
+          const pool = [[1,2],[2,3],[3,4],[3,5],[4,5],[5,6],[5,8],[7,10]];
+          const chosen = shuffle(pool).slice(0, 4);
+          const labels = chosen.map(r => `${r[0]}:${r[1]}`);
+          const sorted = [...chosen].sort((a, b) => (a[0]/a[1]) - (b[0]/b[1])).map(r => `${r[0]}:${r[1]}`);
+          return { type: 'order', prompt: `Arrange these ratios in ASCENDING order (smallest to largest):`, items: labels, answer: sorted.join(',') };
+        }
+        if (mode === 2) {
+          const a = rand(2, 5), b1 = rand(2, 4), b2 = rand(2, 5), c = rand(2, 5);
+          const m = lcm(b1, b2);
+          const fa = a * (m / b1), fb = m, fc = c * (m / b2);
+          const g = gcd(gcd(fa, fb), fc);
+          return { type: 'ratio', prompt: `If A : B = ${a} : ${b1} and B : C = ${b2} : ${c}, find A : B : C (in simplest form):`, answer: `${fa/g}:${fb/g}:${fc/g}` };
+        }
+        const k = rand(2, 6), a = k * 2, b = k * 8;
+        return { type: 'num', prompt: `Find the Mean Proportion between ${a} and ${b}.`, answer: String(Math.sqrt(a * b)) };
+      }
+      case 'q_avg': {
+        const n = rand(4, 7), avg = rand(18, 35), add = avg + n + 1;
+        return { type: 'num', prompt: `The average of ${n} numbers is ${avg}. If ${add} is added as a new number, what is the new average?`, answer: String(avg + 1) };
+      }
+      case 'q_ages': {
+        const diff = rand(12, 24), r1 = rand(2, 3), r2 = r1 + 2;
+        const unit = diff / 2;
+        return { type: 'num', prompt: `Present ages of A and B are in ratio ${r1}:${r2}. If B is ${diff} years older than A, find A's present age.`, answer: String(r1 * unit) };
+      }
+      case 'q_part': {
+        const c1 = rand(2, 5) * 1000, c2 = rand(3, 7) * 1000;
+        const tot = (c1 / 1000 + c2 / 1000) * rand(400, 900);
+        const share1 = (tot * c1) / (c1 + c2);
+        return { type: 'num', prompt: `A invests ₹${c1} and B invests ₹${c2} for 1 year. Out of total profit ₹${tot}, find A's share (in ₹).`, answer: String(share1) };
+      }
+      case 'q_pld': {
+        const cp = pick([200, 400, 500, 800, 1200]), p = pick([10, 15, 20, 25]);
+        return { type: 'num', prompt: `An article bought for ₹${cp} is sold at ${p}% profit. Find the Selling Price (₹).`, answer: String(cp + (cp * p) / 100) };
+      }
+      case 'q_si': {
+        const p = pick([1000, 2000, 2500, 5000]), r = pick([4, 5, 6, 8, 10]), t = rand(2, 4);
+        return { type: 'num', prompt: `Find Simple Interest on ₹${p} at ${r}% per annum for ${t} years.`, answer: String((p * r * t) / 100) };
+      }
+      case 'q_ci': {
+        const p = pick([1000, 2000, 4000, 10000]), r = pick([5, 10, 20]);
+        const ci = p * Math.pow(1 + r / 100, 2) - p;
+        return { type: 'num', prompt: `Find Compound Interest on ₹${p} at ${r}% p.a. for 2 years (compounded annually).`, answer: String(Math.round(ci)) };
+      }
+      case 'q_mix': {
+        const p1 = rand(20, 35), p2 = rand(45, 65), mean = (p1 + p2) / 2;
+        if (!Number.isInteger(mean)) return makeQuestion('q_mix');
+        return { type: 'ratio', prompt: `In what ratio must rice at ₹${p1}/kg be mixed with rice at ₹${p2}/kg to get a mixture worth ₹${mean}/kg?`, answer: '1:1' };
+      }
+      case 'q_tw': {
+        const pairs = [[10, 15, 6], [12, 24, 8], [20, 30, 12], [15, 30, 10], [18, 36, 12]];
+        const [a, b, ans] = pick(pairs);
+        return { type: 'num', prompt: `A completes a work in ${a} days and B in ${b} days. In how many days will they complete it together?`, answer: String(ans) };
+      }
+      case 'q_pipes': {
+        const pairs = [[12, 24, 24], [10, 15, 30], [15, 30, 30], [20, 30, 60]];
+        const [a, b, ans] = pick(pairs);
+        return { type: 'num', prompt: `Pipe A fills a tank in ${a} hrs while leak B empties it in ${b} hrs. In how many hours will the tank fill if both are open?`, answer: String(ans) };
+      }
+      case 'q_tsd': {
+        const kmh = pick([36, 54, 72, 90, 108]);
+        return { type: 'num', prompt: `Convert a speed of ${kmh} km/h into m/s.`, answer: String((kmh * 5) / 18) };
+      }
+      case 'q_trains': {
+        const len = pick([120, 150, 180, 240]), sp = pick([15, 20, 30]);
+        return { type: 'num', prompt: `A ${len}m long train runs at ${sp} m/s. How many seconds does it take to cross an electric pole?`, answer: String(len / sp) };
+      }
+      case 'q_boats': {
+        const b = rand(10, 18), s = rand(2, 5);
+        return { type: 'num', prompt: `A boat's speed in still water is ${b} km/h and stream speed is ${s} km/h. Find downstream speed (km/h).`, answer: String(b + s) };
+      }
+      case 'q_linear': {
+        const x = rand(2, 9), y = rand(2, 8);
+        return { type: 'num', prompt: `If x + y = ${x + y} and x − y = ${x - y}, find the value of x.`, answer: String(x) };
+      }
+      case 'q_quad': {
+        const r1 = rand(2, 6), r2 = rand(3, 8);
+        return { type: 'num', prompt: `For the equation x² − ${r1 + r2}x + ${r1 * r2} = 0, what is the larger root?`, answer: String(Math.max(r1, r2)) };
+      }
+      case 'q_ineq': {
+        const a = rand(3, 8);
+        return { type: 'mcq', prompt: `If −3x > ${-3 * a}, which relation is definitely true?`, options: [`x < ${a}`, `x > ${a}`, `x = ${a}`, `x ≥ ${a}`], answer: `x < ${a}` };
+      }
+      case 'q_mens2d': {
+        const l = rand(12, 22), b = rand(6, 11);
+        return { type: 'num', prompt: `Find the perimeter (in cm) of a rectangle of length ${l} cm and breadth ${b} cm.`, answer: String(2 * (l + b)) };
+      }
+      case 'q_mens3d': {
+        const a = rand(3, 8);
+        return { type: 'num', prompt: `Find the total surface area (in cm²) of a cube with side ${a} cm.`, answer: String(6 * a * a) };
+      }
+      case 'q_geom': {
+        const n = pick([5, 6, 8, 9, 10]);
+        return { type: 'num', prompt: `Find the sum of all interior angles (in degrees) of a regular ${n}-sided polygon.`, answer: String((n - 2) * 180) };
+      }
+      case 'q_trig': {
+        const qs = [
+          { q: 'Evaluate: 2 sin 30° + cos 60°', a: '1.5' },
+          { q: 'If tan θ = 1 (0° < θ < 90°), find θ in degrees.', a: '45' },
+          { q: 'Find the value of sec² 45° − tan² 45°.', a: '1' }
+        ];
+        const item = pick(qs);
+        return { type: 'num', prompt: item.q, answer: item.a };
+      }
+      case 'q_pnc': {
+        const n = rand(5, 7);
+        const f = n === 5 ? 120 : n === 6 ? 720 : 5040;
+        return { type: 'num', prompt: `In how many distinct ways can ${n} different books be arranged on a shelf?`, answer: String(f) };
+      }
+      case 'q_prob': {
+        return { type: 'mcq', prompt: `Two fair coins are tossed simultaneously. What is the probability of getting at least one Head?`, options: ['3/4', '1/2', '1/4', '2/3'], answer: '3/4' };
+      }
+      case 'q_log': {
+        const b = pick([2, 3, 5, 10]), p = rand(2, 4);
+        return { type: 'num', prompt: `Evaluate: log_${b}(${Math.pow(b, p)})`, answer: String(p) };
+      }
+      case 'q_di': {
+        const a = rand(20, 45) * 10, b = rand(25, 50) * 10, c = rand(15, 40) * 10;
+        return {
+          type: 'num',
+          prompt: `Based on the sales table below, find the total units sold across all three branches.`,
+          visual: `<table class="di-tbl"><tr><th>Branch</th><th>North</th><th>South</th><th>West</th></tr><tr><td>Units</td><td>${a}</td><td>${b}</td><td>${c}</td></tr></table>`,
+          answer: String(a + b + c)
+        };
+      }
+
+      case 'r_numser': {
+        const start = rand(4, 15), diff = rand(3, 9), step2 = rand(1, 3);
+        let cur = start, seq = [cur], d = diff;
+        for (let i = 0; i < 4; i++) { cur += d; seq.push(cur); d += step2; }
+        return { type: 'num', prompt: `Find the next number in the series:\n${seq.slice(0, 4).join(', ')}, ?`, answer: String(seq[4]) };
+      }
+      case 'r_alpha': {
+        const st = rand(0, 12), gap = rand(2, 3);
+        const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const s = [0, 1, 2, 3].map(i => alpha[st + i * gap]);
+        return { type: 'mcq', prompt: `Find the next letter in the series: ${s.slice(0, 3).join(', ')}, ?`, options: shuffle([s[3], alpha[st + 3 * gap + 1], alpha[st + 3 * gap - 1], alpha[st + 3 * gap + 2]]), answer: s[3] };
+      }
+      case 'r_coding': {
+        const words = ['CAT', 'DOG', 'PEN', 'SUN', 'BOX'];
+        const w = pick(words), shift = rand(1, 3);
+        const enc = w.split('').map(c => String.fromCharCode(c.charCodeAt(0) + shift)).join('');
+        const target = 'MAN';
+        const ans = target.split('').map(c => String.fromCharCode(c.charCodeAt(0) + shift)).join('');
+        return { type: 'mcq', prompt: `In a code language, ${w} is written as ${enc}. How is ${target} written in that code?`, options: shuffle([ans, 'NBO', 'OCP', 'LZM']), answer: ans };
+      }
+      case 'r_analogy': {
+        const n = rand(4, 9);
+        return { type: 'num', prompt: `Number Analogy:\n${n} : ${n * n + n} :: ${n + 1} : ?`, answer: String((n + 1) * (n + 1) + (n + 1)) };
+      }
+      case 'r_class': {
+        const sets = [
+          { opts: ['27', '64', '125', '144'], a: '144' },
+          { opts: ['Square', 'Rectangle', 'Rhombus', 'Cube'], a: 'Cube' },
+          { opts: ['17', '23', '29', '33'], a: '33' }
+        ];
+        const s = pick(sets);
+        return { type: 'mcq', prompt: `Find the Odd One Out:`, options: shuffle(s.opts), answer: s.a };
+      }
+      case 'r_blood': {
+        return { type: 'mcq', prompt: `Pointing to a man, a woman said, "His mother is the only daughter of my mother." How is the woman related to the man?`, options: shuffle(['Mother', 'Sister', 'Aunt', 'Grandmother']), answer: 'Mother' };
+      }
+      case 'r_dir': {
+        const triples = [[6, 8, 10], [8, 15, 17], [12, 5, 13], [9, 12, 15]];
+        const [n, e, ans] = pick(triples);
+        return { type: 'num', prompt: `Ravi walks ${n} km North and then turns East and walks ${e} km. Find the shortest distance (km) from the starting point.`, answer: String(ans) };
+      }
+      case 'r_rank': {
+        const l = rand(8, 20), r = rand(10, 25);
+        return { type: 'num', prompt: `In a row of students, Amit is ${l}th from the left end and ${r}th from the right end. How many students are in the row?`, answer: String(l + r - 1) };
+      }
+      case 'r_seat': {
+        return { type: 'mcq', prompt: `Five friends P, Q, R, S, T sit in a row facing North. Q is to the immediate right of P. T is at the extreme right. R is between Q and S. Who sits in the exact middle?`, options: shuffle(['R', 'Q', 'S', 'P']), answer: 'R' };
+      }
+      case 'r_puzzle': {
+        return { type: 'mcq', prompt: `Four boxes A, B, C, D are stacked bottom (1) to top (4). Box C is at the bottom. Box A is immediately above C. Box D is at the top. Which box is at position 3?`, options: shuffle(['B', 'A', 'C', 'D']), answer: 'B' };
+      }
+      case 'r_syll': {
+        return { type: 'mcq', prompt: `Statements: All pens are books. All books are tables.\nConclusions:\nI. All pens are tables.\nII. Some tables are pens.`, options: ['Both I and II follow', 'Only I follows', 'Only II follows', 'Neither I nor II follows'], answer: 'Both I and II follow' };
+      }
+      case 'r_cineq': {
+        return { type: 'mcq', prompt: `Statement: P > Q ≥ R = S < T\nConclusions:\nI. P > S\nII. Q < T`, options: ['Only I is true', 'Only II is true', 'Both I and II are true', 'Neither is true'], answer: 'Only I is true' };
+      }
+      case 'r_inout': {
+        return { type: 'mcq', prompt: `Input: 45 cat 12 bat 89 rat\nStep I: 12 45 cat bat 89 rat\nStep II: 12 rat 45 cat bat 89\nWhich element comes 2nd from left in Step II?`, options: shuffle(['rat', '45', 'cat', '12']), answer: 'rat' };
+      }
+      case 'r_ds': {
+        return { type: 'mcq', prompt: `Question: What is the age of Rohan?\nI. Rohan is 5 years younger than his sister Priya.\nII. Priya was born in 2002 (current year 2026).`, options: ['Both I and II together are sufficient', 'Statement I alone is sufficient', 'Statement II alone is sufficient', 'Neither is sufficient'], answer: 'Both I and II together are sufficient' };
+      }
+      case 'r_venn': {
+        return { type: 'mcq', prompt: `Which relationship best represents: "Doctors, Surgeons, Plumbers"?`, options: ['All Surgeons are Doctors; Plumbers are separate', 'All three are completely separate', 'All three overlap partially', 'All Doctors are Surgeons'], answer: 'All Surgeons are Doctors; Plumbers are separate' };
+      }
+      case 'r_clock': {
+        const hr = pick([2, 3, 4, 8, 9, 10]);
+        const ang = Math.min(hr * 30, 360 - hr * 30);
+        return { type: 'num', prompt: `Find the smaller angle (in degrees) between the hour hand and minute hand at ${hr}:00.`, answer: String(ang) };
+      }
+      case 'r_cal': {
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const idx = rand(0, 6), add = rand(10, 45);
+        const ans = days[(idx + add) % 7];
+        return { type: 'mcq', prompt: `If today is ${days[idx]}, what day of the week will it be after ${add} days?`, options: shuffle([ans, days[(idx + add + 1) % 7], days[(idx + add + 2) % 7], days[(idx + add + 6) % 7]]), answer: ans };
+      }
+      case 'r_mathop': {
+        return { type: 'num', prompt: `If '+' means '×', '−' means '÷', '×' means '−', and '÷' means '+', evaluate:\n18 − 3 + 4 ÷ 6 × 2`, answer: String((18 / 3) * 4 + 6 - 2) };
+      }
+      case 'r_conc': {
+        return { type: 'mcq', prompt: `Statement: "Online banking has reduced queues at physical bank branches."\nConclusion I: Customers are adopting digital payment channels.\nConclusion II: Physical bank branches will close completely next year.`, options: ['Only Conclusion I follows', 'Only Conclusion II follows', 'Both follow', 'Neither follows'], answer: 'Only Conclusion I follows' };
+      }
+      case 'r_assump': {
+        return { type: 'mcq', prompt: `Statement: "Please switch off mobile phones inside the examination hall."\nAssumption I: Students carry mobile phones to the exam center.\nAssumption II: Ringing phones disturb exam concentration.`, options: ['Both I and II are implicit', 'Only I is implicit', 'Only II is implicit', 'Neither is implicit'], answer: 'Both I and II are implicit' };
+      }
+      case 'r_arg': {
+        return { type: 'mcq', prompt: `Statement: Should public transport in metro cities be subsidized?\nArgument I: Yes, it reduces traffic congestion and air pollution.\nArgument II: No, nobody likes riding buses.`, options: ['Only Argument I is strong', 'Only Argument II is strong', 'Both are strong', 'Neither is strong'], answer: 'Only Argument I is strong' };
+      }
+      case 'r_coa': {
+        return { type: 'mcq', prompt: `Statement: Heavy monsoon rains caused waterlogging in low-lying city sectors.\nCourse of Action I: Municipal teams should immediately clear clogged storm drains.\nCourse of Action II: Citizens should be banned from leaving homes permanently.`, options: ['Only I follows', 'Only II follows', 'Both follow', 'Neither follows'], answer: 'Only I follows' };
+      }
+      case 'r_cause': {
+        return { type: 'mcq', prompt: `I. The price of vegetables rose sharply this week.\nII. Heavy floods damaged crops across major supply districts.`, options: ['II is the cause and I is its effect', 'I is the cause and II is its effect', 'Both are independent causes', 'Both are effects of independent causes'], answer: 'II is the cause and I is its effect' };
+      }
+      case 'r_mirror': {
+        const word = pick(['AMBULANCE', 'EXAM', 'LOGIC', 'MATH']);
+        const rev = word.split('').reverse().join('');
+        return { type: 'mcq', prompt: `If a vertical mirror is placed to the right of the word "${word}", in what order do the letters appear from left to right?`, options: shuffle([rev, word, word.slice(1) + word[0], rev.slice(1) + rev[0]]), answer: rev };
+      }
+      case 'r_paper': {
+        const folds = pick([2, 3]);
+        return { type: 'num', prompt: `A square sheet of paper is folded in half ${folds} times and 1 hole is punched through all layers. How many holes appear when completely unfolded?`, answer: String(Math.pow(2, folds)) };
+      }
+      case 'r_embed': {
+        return {
+          type: 'mcq',
+          prompt: `Which geometric shape is clearly embedded inside the center of the diagram below?`,
+          visual: `<svg width="120" height="90" viewBox="0 0 120 90"><rect x="10" y="10" width="100" height="70" fill="none" stroke="#0f172a" stroke-width="2"/><polygon points="60,20 35,70 85,70" fill="none" stroke="#2563eb" stroke-width="2.5"/></svg>`,
+          options: shuffle(['Isosceles Triangle', 'Regular Pentagon', 'Hexagon', 'Circle']),
+          answer: 'Isosceles Triangle'
+        };
+      }
+      case 'r_figser': {
+        return { type: 'mcq', prompt: `Figure Series: Frame 1 has 1 dot, Frame 2 has 3 dots, Frame 3 has 6 dots, Frame 4 has 10 dots. How many dots are in Frame 5?`, options: shuffle(['15', '12', '14', '16']), answer: '15' };
+      }
+      case 'r_dice': {
+        const top = rand(1, 6);
+        return { type: 'num', prompt: `In a STANDARD dice (opposite faces always add up to 7), if ${top} is on the top face, what number is on the bottom face?`, answer: String(7 - top) };
+      }
+      case 'r_count': {
+        const parts = rand(3, 6);
+        const total = (parts * (parts + 1)) / 2;
+        let lines = '';
+        for (let i = 1; i < parts; i++) {
+          const x = 20 + (160 * i) / parts;
+          lines += `<line x1="100" y1="15" x2="${x}" y2="95" stroke="#2563eb" stroke-width="2"/>`;
+        }
+        return {
+          type: 'num',
+          prompt: `Count the total number of triangles in the figure below (${parts} base segments):`,
+          visual: `<svg width="200" height="110" viewBox="0 0 200 110"><polygon points="100,15 20,95 180,95" fill="none" stroke="#0f172a" stroke-width="2.5"/>${lines}</svg>`,
+          answer: String(total)
+        };
+      }
+    }
+  }
+
+  // PERSISTENT STATE
+  const STORE_KEY = 'govt_exam_studio_v3';
+  let store = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
+    selected: CHAPTERS.map(c => c.id),
+    chapStats: {},
+    sessions: []
+  };
+  const saveStore = () => localStorage.setItem(STORE_KEY, JSON.stringify(store));
+
+  let session = { solved: 0, correct: 0, totalSec: 0, streak: 0, elapsedSec: 0, log: [] };
+  let curQ = null, qSec = 0, firstTry = true, userAns = '', orderChosen = [], activeView = 'practice';
+
+  setInterval(() => {
+    if (activeView === 'practice' && curQ) {
+      qSec++;
+      session.elapsedSec++;
+      document.getElementById('qTimerBadge').textContent = fmtSec(qSec);
+      document.getElementById('hdrTimer').textContent = 'Session: ' + fmtSec(session.elapsedSec);
+    }
+  }, 1000);
+
+  function renderKeypad(mode, base) {
+    const grid = document.getElementById('keypadGrid');
+    const keys = mode === 'base' && base === 16
+      ? ['7','8','9','⌫','4','5','6','Clear','1','2','3','0','A','B','C','D','E','F','Check']
+      : ['7','8','9','⌫','4','5','6','Clear','1','2','3', mode === 'ratio' ? ':' : '.','0','-','Check'];
+    grid.innerHTML = keys.map(k => {
+      let dis = false;
+      if (mode === 'base') {
+        if (base === 2 && !['0','1','⌫','Clear','Check'].includes(k)) dis = true;
+        if (base === 8 && !['0','1','2','3','4','5','6','7','⌫','Clear','Check'].includes(k)) dis = true;
+        if (base === 10 && /[A-F]/.test(k)) dis = true;
+      }
+      const cls = k === 'Check' ? 'key submit' : (k === '⌫' || k === 'Clear' ? 'key action' : 'key') + (dis ? ' disabled' : '');
+      return `<button class="${cls}" data-key="${k}">${k}</button>`;
+    }).join('');
+  }
+
+  function loadNextQuestion() {
+    const pool = store.selected.length ? store.selected : CHAPTERS.map(c => c.id);
+    const cid = pick(pool);
+    const chap = CHAPTERS.find(c => c.id === cid);
+    curQ = { ...makeQuestion(cid), chap };
+    qSec = 0; firstTry = true; userAns = ''; orderChosen = [];
+
+    const badge = document.getElementById('qCatBadge');
+    badge.textContent = chap.cat;
+    badge.className = 'badge ' + (chap.cat === 'Quant' ? 'b-quant' : 'b-reas');
+    document.getElementById('qChapTitle').textContent = chap.name;
+    document.getElementById('qTimerBadge').textContent = '0s';
+    document.getElementById('qPrompt').textContent = curQ.prompt;
+    document.getElementById('qVisual').innerHTML = curQ.visual || '';
+    document.getElementById('qFeedback').textContent = '';
+    document.getElementById('inAppGuide').innerHTML = `<strong>Key Exam Notes — ${chap.name}:</strong><ul>${chap.guide.map(g => `<li>${g}</li>`).join('')}</ul>`;
+
+    document.getElementById('inputAreaKeypad').style.display = 'none';
+    document.getElementById('inputAreaMcq').style.display = 'none';
+    document.getElementById('inputAreaOrder').style.display = 'none';
+
+    if (curQ.type === 'mcq') {
+      document.getElementById('inputAreaMcq').style.display = 'block';
+      document.getElementById('mcqGrid').innerHTML = curQ.options.map(opt => `<button class="mcq-btn" data-opt="${opt.replace(/"/g, '&quot;')}">${opt}</button>`).join('');
+    } else if (curQ.type === 'order') {
+      document.getElementById('inputAreaOrder').style.display = 'block';
+      renderOrderUI();
+    } else {
+      document.getElementById('inputAreaKeypad').style.display = 'block';
+      const box = document.getElementById('ansDisplay');
+      box.className = 'ans-box';
+      document.getElementById('ansText').textContent = '';
+      document.getElementById('ansHint').textContent = curQ.base ? `Base ${curQ.base}` : (curQ.type === 'ratio' ? 'Format a:b' : '');
+      renderKeypad(curQ.type, curQ.base);
+    }
+  }
+
+  function renderOrderUI() {
+    const avail = curQ.items.filter(x => !orderChosen.includes(x));
+    document.getElementById('orderSlots').innerHTML = orderChosen.map((x, i) => `<span class="chip" data-remove="${i}">${i + 1}. ${x} ×</span>`).join('');
+    document.getElementById('orderPool').innerHTML = avail.map(x => `<span class="chip" data-add="${x}">${x}</span>`).join('');
+  }
+
+  function recordResult(isCorrect) {
+    const cid = curQ.chap.id;
+    if (!store.chapStats[cid]) store.chapStats[cid] = { solved: 0, correct: 0, sec: 0 };
+    if (isCorrect) {
+      const timeTaken = Math.max(1, qSec);
+      session.solved++;
+      session.totalSec += timeTaken;
+      store.chapStats[cid].solved++;
+      store.chapStats[cid].sec += timeTaken;
+      if (firstTry) {
+        session.correct++;
+        session.streak++;
+        store.chapStats[cid].correct++;
+      } else {
+        session.streak = 0;
+      }
+      session.log.push({ name: curQ.chap.name, ok: firstTry, sec: timeTaken });
+      saveStore();
+      updateTopStats();
+      setTimeout(loadNextQuestion, 450);
+    } else {
+      firstTry = false;
+      session.streak = 0;
+      updateTopStats();
+    }
+  }
+
+  function checkAnswer(val) {
+    const clean = String(val).trim().toUpperCase();
+    if (!clean) return;
+    const target = String(curQ.answer).trim().toUpperCase();
+    const fb = document.getElementById('qFeedback');
+    const box = document.getElementById('ansDisplay');
+
+    if (clean === target) {
+      fb.style.color = 'var(--ok)';
+      fb.textContent = `✓ Correct! (${fmtSec(Math.max(1, qSec))})`;
+      if (box) box.className = 'ans-box ok';
+      recordResult(true);
+    } else {
+      fb.style.color = 'var(--err)';
+      fb.textContent = '✗ Not quite — check calculation and try again';
+      if (box) box.className = 'ans-box err';
+      recordResult(false);
+    }
+  }
+
+  function updateTopStats() {
+    document.getElementById('stSolved').textContent = session.solved;
+    document.getElementById('stAcc').textContent = session.solved ? Math.round((session.correct / session.solved) * 100) + '%' : '0%';
+    document.getElementById('stAvg').textContent = session.solved ? fmtSec(session.totalSec / session.solved) : '0s';
+    document.getElementById('stStreak').textContent = session.streak;
+    document.getElementById('selCount').textContent = store.selected.length;
+  }
+
+  function renderChapters(filterText = '') {
+    const q = filterText.toLowerCase();
+    const list = CHAPTERS.filter(c => c.name.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q));
+    document.getElementById('chapGrid').innerHTML = list.map(c => {
+      const chk = store.selected.includes(c.id);
+      const st = store.chapStats[c.id];
+      const weak = st && st.solved >= 3 && (st.correct / st.solved < 0.75 || st.sec / st.solved > 25);
+      return `<label class="chap-item ${chk ? 'checked' : ''}">
+        <input type="checkbox" data-cid="${c.id}" ${chk ? 'checked' : ''}>
+        <div>
+          <span class="badge ${c.cat === 'Quant' ? 'b-quant' : 'b-reas'}">${c.cat}</span>
+          ${weak ? '<span class="badge b-weak">Weak</span>' : ''}
+          <div style="font-weight:600;font-size:0.9rem;margin-top:4px;">${c.name}</div>
+        </div>
+      </label>`;
+    }).join('');
+  }
+
+  let guideCatFilter = 'ALL';
+  function renderGuides(filterText = '') {
+    const q = filterText.toLowerCase();
+    const list = CHAPTERS.filter(c => (guideCatFilter === 'ALL' || c.cat === guideCatFilter) &&
+      (c.name.toLowerCase().includes(q) || c.guide.some(g => g.toLowerCase().includes(q))));
+    document.getElementById('guidesList').innerHTML = list.map(c => `
+      <div class="guide-card">
+        <div class="row">
+          <span class="badge ${c.cat === 'Quant' ? 'b-quant' : 'b-reas'}">${c.cat}</span>
+          <button class="btn btn-sm btn-primary" data-practice-chap="${c.id}">Practice Chapter ➔</button>
+        </div>
+        <h3>${c.name}</h3>
+        <ul>${c.guide.map(g => `<li>${g}</li>`).join('')}</ul>
+      </div>
+    `).join('');
+  }
+
+  function renderHistory() {
+    let totS = 0, totC = 0, totT = 0;
+    Object.values(store.chapStats).forEach(s => { totS += s.solved; totC += s.correct; totT += s.sec; });
+    document.getElementById('lifeStatsBar').innerHTML = `
+      <div class="stat-pill"><div class="stat-val">${totS}</div><div class="stat-lbl">Total Solved</div></div>
+      <div class="stat-pill"><div class="stat-val">${totS ? Math.round((totC / totS) * 100) : 0}%</div><div class="stat-lbl">Lifetime Accuracy</div></div>
+      <div class="stat-pill"><div class="stat-val">${totS ? fmtSec(totT / totS) : '0s'}</div><div class="stat-lbl">Avg Speed</div></div>
+      <div class="stat-pill"><div class="stat-val">${store.sessions.length}</div><div class="stat-lbl">Sessions Saved</div></div>
+    `;
+    const rows = CHAPTERS.filter(c => store.chapStats[c.id] && store.chapStats[c.id].solved > 0).map(c => {
+      const s = store.chapStats[c.id];
+      const acc = Math.round((s.correct / s.solved) * 100);
+      const avg = Math.round(s.sec / s.solved);
+      const weak = acc < 75 || avg > 25;
+      return `<tr><td>${c.name}</td><td>${c.cat}</td><td>${s.solved}</td><td>${acc}%</td><td>${fmtSec(avg)}</td><td>${weak ? '<span class="badge b-weak">Needs Practice</span>' : '<span class="badge" style="background:var(--ok-bg);color:var(--ok);">Strong</span>'}</td></tr>`;
+    }).join('');
+    document.querySelector('#histChapTable tbody').innerHTML = rows || '<tr><td colspan="6" style="color:var(--muted);">No solved questions yet. Start practicing!</td></tr>';
+
+    document.querySelector('#histSessTable tbody').innerHTML = store.sessions.slice().reverse().map(s =>
+      `<tr><td>${s.date}</td><td>${s.solved}</td><td>${s.acc}%</td><td>${fmtSec(s.avg)}</td><td>${fmtSec(s.total)}</td></tr>`
+    ).join('') || '<tr><td colspan="5" style="color:var(--muted);">No finished sessions logged yet.</td></tr>';
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target;
+    if (t.matches('.tab-btn')) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      t.classList.add('active');
+      activeView = t.dataset.view;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + activeView).classList.add('active');
+      if (activeView === 'chapters') renderChapters(document.getElementById('chapSearch').value);
+      if (activeView === 'guides') renderGuides(document.getElementById('guideSearch').value);
+      if (activeView === 'history') renderHistory();
+    }
+    if (t.matches('.key') && !t.classList.contains('disabled')) {
+      const k = t.dataset.key;
+      if (k === 'Clear') userAns = '';
+      else if (k === '⌫') userAns = userAns.slice(0, -1);
+      else if (k === 'Check') { checkAnswer(userAns); return; }
+      else if (userAns.length < 14) userAns += k;
+      document.getElementById('ansDisplay').className = 'ans-box';
+      document.getElementById('ansText').textContent = userAns;
+    }
+    if (t.matches('.mcq-btn')) {
+      document.querySelectorAll('.mcq-btn').forEach(b => b.classList.remove('selected', 'ok', 'err'));
+      const val = t.dataset.opt;
+      if (val.toUpperCase() === curQ.answer.toUpperCase()) {
+        t.classList.add('ok');
+        checkAnswer(val);
+      } else {
+        t.classList.add('err');
+        checkAnswer(val);
+      }
+    }
+    if (t.dataset.add) { orderChosen.push(t.dataset.add); renderOrderUI(); }
+    if (t.dataset.remove !== undefined) { orderChosen.splice(Number(t.dataset.remove), 1); renderOrderUI(); }
+    if (t.id === 'btnCheckOrder') checkAnswer(orderChosen.join(','));
+    if (t.id === 'btnToggleGuide') document.getElementById('inAppGuide').classList.toggle('open');
+    if (t.id === 'btnSkip') loadNextQuestion();
+    if (t.id === 'btnFinish') {
+      if (session.solved > 0) {
+        const acc = Math.round((session.correct / session.solved) * 100);
+        const avg = Math.round(session.totalSec / session.solved);
+        store.sessions.push({ date: new Date().toLocaleDateString(), solved: session.solved, acc, avg, total: session.elapsedSec });
+        saveStore();
+        document.getElementById('summaryBody').innerHTML = `
+          <p><strong>Questions Solved:</strong> ${session.solved} | <strong>First-Try Accuracy:</strong> ${acc}%</p>
+          <p><strong>Average Speed:</strong> ${fmtSec(avg)} per question | <strong>Active Session Time:</strong> ${fmtSec(session.elapsedSec)}</p>
+          <table class="hist-tbl"><thead><tr><th>Chapter</th><th>Result</th><th>Time</th></tr></thead><tbody>
+          ${session.log.map(l => `<tr><td>${l.name}</td><td>${l.ok ? '✓ First Try' : 'Retry'}</td><td>${fmtSec(l.sec)}</td></tr>`).join('')}
+          </tbody></table>`;
+        session = { solved: 0, correct: 0, totalSec: 0, streak: 0, elapsedSec: 0, log: [] };
+        updateTopStats();
+      } else {
+        document.getElementById('summaryBody').innerHTML = '<p>Solve at least one question to generate a session summary.</p>';
+      }
+      document.getElementById('summaryModal').classList.add('open');
+    }
+    if (t.id === 'btnCloseSummary') document.getElementById('summaryModal').classList.remove('open');
+    if (t.dataset.filter) {
+      const f = t.dataset.filter;
+      if (f === 'all') store.selected = CHAPTERS.map(c => c.id);
+      if (f === 'quant') store.selected = CHAPTERS.filter(c => c.cat === 'Quant').map(c => c.id);
+      if (f === 'reas') store.selected = CHAPTERS.filter(c => c.cat === 'Reasoning').map(c => c.id);
+      if (f === 'none') store.selected = [];
+      if (f === 'weak') {
+        const weakIds = CHAPTERS.filter(c => {
+          const s = store.chapStats[c.id];
+          return s && s.solved >= 2 && (s.correct / s.solved < 0.75 || s.sec / s.solved > 25);
+        }).map(c => c.id);
+        store.selected = weakIds.length ? weakIds : CHAPTERS.map(c => c.id);
+      }
+      saveStore(); updateTopStats(); renderChapters(document.getElementById('chapSearch').value);
+    }
+    if (t.id === 'btnStartSelected') {
+      document.querySelector('[data-view="practice"]').click();
+      loadNextQuestion();
+    }
+    if (t.dataset.gcat) {
+      guideCatFilter = t.dataset.gcat;
+      renderGuides(document.getElementById('guideSearch').value);
+    }
+    if (t.dataset.practiceChap) {
+      store.selected = [t.dataset.practiceChap];
+      saveStore(); updateTopStats();
+      document.querySelector('[data-view="practice"]').click();
+      loadNextQuestion();
+    }
+    if (t.id === 'btnResetHist') {
+      store.chapStats = {}; store.sessions = []; saveStore(); renderHistory();
+    }
+  });
+
+  document.addEventListener('change', e => {
+    if (e.target.dataset.cid) {
+      const id = e.target.dataset.cid;
+      if (e.target.checked && !store.selected.includes(id)) store.selected.push(id);
+      if (!e.target.checked) store.selected = store.selected.filter(x => x !== id);
+      saveStore(); updateTopStats();
+      e.target.closest('.chap-item').classList.toggle('checked', e.target.checked);
+    }
+  });
+
+  document.getElementById('chapSearch').addEventListener('input', e => renderChapters(e.target.value));
+  document.getElementById('guideSearch').addEventListener('input', e => renderGuides(e.target.value));
+
+  updateTopStats();
+  loadNextQuestion();
+})();
+</script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
