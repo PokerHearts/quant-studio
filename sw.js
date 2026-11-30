@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quant-studio-v2';
+const CACHE_NAME = 'quant-studio-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,9 @@ const ASSETS = [
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then(cache =>
+      Promise.all(ASSETS.map(url => cache.add(new Request(url, { cache: 'reload' }))))
+    )
   );
   self.skipWaiting();
 });
@@ -20,6 +22,12 @@ self.addEventListener('activate', event => {
     )
   );
   self.clients.claim();
+});
+
+self.addEventListener('message', event => {
+  if (event.data === 'GET_VERSION' && event.ports && event.ports[0]) {
+    event.ports[0].postMessage(CACHE_NAME);
+  }
 });
 
 self.addEventListener('fetch', event => {
