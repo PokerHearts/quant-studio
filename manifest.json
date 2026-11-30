@@ -1,7 +1,7 @@
 {
   "name": "Quant & Reasoning Studio",
   "short_name": "Quant Studio",
-  "description": "59-chapter Govt Exam Quant & Reasoning practice app",
+  "description": "82-chapter Govt Exam Quant, Reasoning, GK & Punjab practice app",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
